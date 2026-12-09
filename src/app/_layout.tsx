@@ -18,6 +18,8 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.paper } }}>
         <Stack.Screen name="index" options={{ title: 'Ankauf · KaratDesk' }} />
         <Stack.Screen name="angebot" options={{ title: 'Ihr Angebot', presentation: 'fullScreenModal' }} />
+        <Stack.Screen name="abschluss" options={{ title: 'Abschluss · KaratDesk', gestureEnabled: false }} />
+        <Stack.Screen name="beleg" options={{ title: 'Beleg · KaratDesk', gestureEnabled: false }} />
       </Stack>
     </PurchaseProvider>
   );

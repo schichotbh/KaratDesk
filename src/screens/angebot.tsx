@@ -13,18 +13,13 @@ export function AngebotScreen() {
   const insets = useSafeAreaInsets();
   const wide = useWindowDimensions().width >= breakpoint.wide;
 
-  if (outcome) {
-    const accepted = outcome.kind === 'accepted';
+  if (outcome?.kind === 'declined') {
     return (
       <View style={[styles.root, styles.center, { paddingTop: insets.top }]}>
         <View style={styles.result}>
-          <View style={[styles.mark, { backgroundColor: accepted ? color.stable : color.inkMuted }]} />
-          <Txt variant="title">{accepted ? 'Angebot angenommen' : 'Angebot abgelehnt'}</Txt>
-          <Txt tone="inkMuted">
-            {accepted
-              ? `Weiter mit Ausweis, Unterschrift und Auszahlung von ${formatEuro(outcome.totals.offerCents)}. Dieser Schritt folgt im nächsten Ausbau.`
-              : `Das Angebot über ${formatEuro(outcome.totals.offerCents)} bleibt gespeichert und zählt in die Abschlussquote.`}
-          </Txt>
+          <View style={[styles.mark, { backgroundColor: color.inkMuted }]} />
+          <Txt variant="title">Angebot abgelehnt</Txt>
+          <Txt tone="inkMuted">Das Angebot über {formatEuro(outcome.totals.offerCents)} bleibt gespeichert und zählt in die Abschlussquote.</Txt>
           <Button label="Neuen Ankauf beginnen" onPress={() => { startNew(); router.replace('/'); }} />
         </View>
       </View>
@@ -53,7 +48,7 @@ export function AngebotScreen() {
           </View>
           <View style={[styles.choices, !wide && { flexDirection: 'column-reverse' }]}>
             <Button label="Ablehnen" kind="secondary" size="l" style={{ flex: 1 }} onPress={() => close('declined')} />
-            <Button label="Angebot annehmen" size="l" style={{ flex: 1 }} onPress={() => close('accepted')} />
+            <Button label="Angebot annehmen" size="l" style={{ flex: 1 }} onPress={() => router.replace('/abschluss')} />
           </View>
         </View>
         <Button label="Zurück zur Erfassung" kind="quiet" onPress={() => router.back()} />

@@ -6,7 +6,7 @@ import { Txt } from './txt';
  * Auswahlknopf in Form einer Punze (Feingehaltsstempel): doppelte Kontur, eckig.
  * Ausgewählt wird er zum Probierstein mit Goldstrich.
  */
-export function Stamp({ label, selected, onPress, wide }: { label: string; selected: boolean; onPress: () => void; wide?: boolean }) {
+export function Stamp({ label, selected, onPress, wide, minWidth }: { label: string; selected: boolean; onPress: () => void; wide?: boolean; minWidth?: number }) {
   return (
     <Pressable
       accessibilityRole="radio"
@@ -15,6 +15,7 @@ export function Stamp({ label, selected, onPress, wide }: { label: string; selec
       style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => [
         styles.outer,
         wide && styles.wide,
+        minWidth ? { minWidth } : null,
         selected && styles.outerSelected,
         pressed && { opacity: 0.85 },
         focused && styles.focused,

@@ -1,5 +1,6 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import type { MetalId } from '@/domain/metals';
+import type { Receipt } from '@/domain/receipt';
 import { pricePosition, totals, type PositionInput, type PositionResult, type SpotPrices, type Totals } from '@/domain/pricing';
 
 export interface Position {
@@ -25,6 +26,8 @@ interface PurchaseApi {
   outcome: Outcome | null;
   close(kind: Outcome['kind']): void;
   startNew(): void;
+  lastReceipt: Receipt | null;
+  setLastReceipt(r: Receipt): void;
 }
 
 /** Platzhalterkurse, bis ein Kursanbieter angebunden ist. Euro je Gramm Feinmetall. */
@@ -35,6 +38,7 @@ const Ctx = createContext<PurchaseApi | null>(null);
 export function PurchaseProvider({ children }: { children: ReactNode }) {
   const [positions, setPositions] = useState<Position[]>([]);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [lastReceipt, setLastReceipt] = useState<Receipt | null>(null);
   const spot = DEMO_SPOT;
 
   const api = useMemo<PurchaseApi>(() => {
@@ -49,9 +53,11 @@ export function PurchaseProvider({ children }: { children: ReactNode }) {
       remove: (id) => setPositions((ps) => ps.filter((p) => p.id !== id)),
       outcome,
       close: (kind) => setOutcome({ kind, at: Date.now(), totals: t }),
-      startNew: () => { setPositions([]); setOutcome(null); },
+      startNew: () => { setPositions([]); setOutcome(null); setLastReceipt(null); },
+      lastReceipt,
+      setLastReceipt,
     };
-  }, [positions, outcome, spot]);
+  }, [positions, outcome, spot, lastReceipt]);
 
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }
